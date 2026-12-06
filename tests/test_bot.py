@@ -58,3 +58,8 @@ def test_parse_post():
     assert "Привет Вася" in r["text"]
     assert "https://ex.com" in r["text"]
     assert "vk.com/wall-55_9" in r["text"]
+
+
+def test_alias_links_become_urls():
+    src = "Контакты: [#alias|vk.com/id42|vk.com/id42], [#alias|t.me/x|t.me/x] и [id1|Вася]"
+    assert bot.clean_vk_text(src) == "Контакты: https://vk.com/id42, https://t.me/x и Вася"

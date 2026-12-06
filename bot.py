@@ -80,9 +80,17 @@ def fetch_current_version(token, group_id, post):
     return post
 
 
+def _alias_to_url(match):
+    url = match.group(1).strip()
+    return url if re.match(r"https?://", url) else "https://" + url
+
+
 def clean_vk_text(text):
+    text = text or ""
+    # Ссылки в тексте ВК приходят как [#alias|vk.com/id1|vk.com/id1] -> https://vk.com/id1
+    text = re.sub(r"\[#alias\|([^|\]]+)\|[^\]]*\]", _alias_to_url, text)
     # [id123|Имя] и [club1|Название] -> просто имя
-    return re.sub(r"\[(?:id|club|public)\d+\|([^\]]+)\]", r"\1", text or "")
+    return re.sub(r"\[(?:id|club|public)\d+\|([^\]]+)\]", r"\1", text)
 
 
 def best_photo_url(photo):
