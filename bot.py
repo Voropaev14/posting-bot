@@ -80,9 +80,18 @@ def fetch_current_version(token, group_id, post):
     return post
 
 
+def _alias_to_url(match):
+    # [#alias|короткий текст (может быть обрезан …)|полная ссылка]
+    url = (match.group(2) or match.group(1)).strip()
+    return url if re.match(r"https?://", url) else "https://" + url
+
+
 def clean_vk_text(text):
+    text = text or ""
+    # Ссылки в тексте ВК приходят как [#alias|vk.com/id1|vk.com/id1] -> https://vk.com/id1
+    text = re.sub(r"\[#alias\|([^|\]]*)\|([^\]]*)\]", _alias_to_url, text)
     # [id123|Имя] и [club1|Название] -> просто имя
-    return re.sub(r"\[(?:id|club|public)\d+\|([^\]]+)\]", r"\1", text or "")
+    return re.sub(r"\[(?:id|club|public)\d+\|([^\]]+)\]", r"\1", text)
 
 
 def best_photo_url(photo):
@@ -118,6 +127,9 @@ def parse_post(post, group_id):
             text += ("\n\n" if text else "") + url
     if other:
         text += ("\n\n" if text else "") + f"Продолжение в ВК: {post_url}"
+    signer = post.get("signer_id")  # подпись автора («От Имени Фамилии»)
+    if signer and signer > 0:
+        text += ("\n\n" if text else "") + f"Автор: https://vk.com/id{signer}"
     return {"text": text.strip(), "photos": photos[:10]}
 
 

@@ -58,3 +58,19 @@ def test_parse_post():
     assert "Привет Вася" in r["text"]
     assert "https://ex.com" in r["text"]
     assert "vk.com/wall-55_9" in r["text"]
+
+
+def test_alias_links_become_urls():
+    src = "Контакты: [#alias|vk.com/id42|vk.com/id42], [#alias|t.me/x|t.me/x] и [id1|Вася]"
+    assert bot.clean_vk_text(src) == "Контакты: https://vk.com/id42, https://t.me/x и Вася"
+
+
+def test_author_link_added_when_signed():
+    r = bot.parse_post({"id": 1, "text": "Привет", "signer_id": 420525723}, "55")
+    assert r["text"].endswith("Автор: https://vk.com/id420525723")
+    assert "Автор" not in bot.parse_post({"id": 2, "text": "Привет"}, "55")["text"]
+
+
+def test_truncated_alias_uses_full_url():
+    src = "Заявки: [#alias|rating.chgk.info/tournament...|https://rating.chgk.info/tournaments/13848/requests]"
+    assert bot.clean_vk_text(src) == "Заявки: https://rating.chgk.info/tournaments/13848/requests"

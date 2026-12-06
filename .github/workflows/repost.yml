@@ -6,6 +6,7 @@ on:
   workflow_dispatch:          # ручной запуск кнопкой
 
 permissions:
+  actions: write              # нужно, чтобы запускать следующий цикл
   contents: write             # нужно, чтобы сохранять состояние в ветку bot-state
 
 concurrency:
@@ -53,3 +54,10 @@ jobs:
             git commit -q -m "Обновлено состояние бота"
             git push origin HEAD:bot-state
           fi
+      - name: Запустить следующий цикл
+        # GitHub часто пропускает запуски по расписанию, поэтому после успешного
+        # цикла бот сам запускает следующий. Расписание остаётся страховкой.
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run repost.yml --ref main
