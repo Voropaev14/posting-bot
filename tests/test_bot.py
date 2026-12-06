@@ -1,24 +1,48 @@
 import bot
 
 
-def P(id, date, **kw):
-    return {"id": id, "date": date, "text": "t", **kw}
+def event(id, date, **kw):
+    return {"type": "wall_post_new", "object": {"id": id, "date": date, "text": "t", "post_type": "post", **kw}}
 
 
-def test_old_posts_skipped():
-    out = bot.select_ready([P(1, 0), P(2, 0)], last_id=2, delay=150, now=1000)
-    assert out == []
+def fresh_state():
+    return {"lp": None, "pending": {}, "sent": []}
 
 
-def test_delay_respected_and_order_kept():
-    posts = [P(5, 900), P(4, 100)]  # 5 свежий (100с назад), 4 старый
-    out = bot.select_ready(posts, last_id=3, delay=150, now=1000)
-    assert [p["id"] for p, _ in out] == [4]
+def test_new_post_goes_to_pending():
+    st = fresh_state()
+    bot.accept_event(st, event(5, 100))
+    assert "5" in st["pending"]
 
 
-def test_ads_skipped_but_remembered():
-    out = bot.select_ready([P(7, 0, marked_as_ads=1)], 6, 150, 1000)
-    assert out == [(P(7, 0, marked_as_ads=1), False)]
+def test_ads_suggest_and_other_events_ignored():
+    st = fresh_state()
+    bot.accept_event(st, event(1, 0, marked_as_ads=1))
+    bot.accept_event(st, event(2, 0, post_type="suggest"))
+    bot.accept_event(st, {"type": "message_new", "object": {}})
+    assert st["pending"] == {}
+
+
+def test_already_sent_is_not_duplicated():
+    st = fresh_state()
+    st["sent"] = [5]
+    bot.accept_event(st, event(5, 0))
+    assert st["pending"] == {}
+
+
+def test_delay_and_order(monkeypatch, tmp_path):
+    monkeypatch.setattr(bot, "STATE_FILE", tmp_path / "s.json")
+    sent = []
+    monkeypatch.setattr(bot, "publish", lambda t, c, parsed: sent.append(parsed["text"]))
+    monkeypatch.setattr(bot, "fetch_current_version", lambda tok, g, p: {**p, "text": f"v{p['id']}"})
+    st = fresh_state()
+    bot.accept_event(st, event(7, 900))   # свежий: прошло 100 с
+    bot.accept_event(st, event(6, 100))   # старый: прошло 900 с
+    bot.accept_event(st, event(5, 200))
+    bot.flush_ready(st, "vk", "55", "tg", "@ch", delay=150, now=1000)
+    assert sent == ["v5", "v6"]            # от старых к новым, свежий ждёт
+    assert list(st["pending"]) == ["7"]
+    assert st["sent"] == [5, 6]
 
 
 def test_parse_post():

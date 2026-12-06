@@ -1,7 +1,11 @@
 """Перенос новых постов из группы ВКонтакте в Телеграм-канал.
 
-Один запуск = одна проверка группы. Запускать нужно регулярно
-(GitHub Actions делает это сам, см. .github/workflows/repost.yml).
+Бот работает с ключом СООБЩЕСТВА через Bots Long Poll: ВК сам сообщает
+о новых постах группы. Один запуск слушает события LISTEN_SECONDS секунд
+и публикует посты, которым исполнилась задержка DELAY_SECONDS.
+Запускать нужно регулярно (GitHub Actions делает это сам,
+см. .github/workflows/repost.yml). Между запусками состояние хранится
+в state.json (позиция в Long Poll и посты, ждущие своей очереди).
 """
 import json
 import os
@@ -46,22 +50,34 @@ def save_state(state):
 
 # ---------- ВКонтакте ----------
 
-def vk_get_posts(token, group_id, count=20):
+def vk_call(method, token, **params):
     r = requests.get(
-        VK_API + "wall.get",
-        params={
-            "owner_id": -int(group_id),
-            "count": count,
-            "filter": "owner",  # только посты от имени группы
-            "access_token": token,
-            "v": VK_VERSION,
-        },
+        VK_API + method,
+        params={**params, "access_token": token, "v": VK_VERSION},
         timeout=30,
     )
     data = r.json()
     if "error" in data:
-        raise RuntimeError(f"Ошибка ВК: {data['error'].get('error_msg')}")
-    return data["response"]["items"]
+        raise RuntimeError(f"Ошибка ВК ({method}): {data['error'].get('error_msg')}")
+    return data["response"]
+
+
+def lp_get_server(token, group_id):
+    resp = vk_call("groups.getLongPollServer", token, group_id=group_id)
+    return {"server": resp["server"], "key": resp["key"], "ts": resp["ts"]}
+
+
+def fetch_current_version(token, group_id, post):
+    """Пробуем получить актуальную версию поста (вдруг его поправили).
+    Если ВК не разрешает ключу группы, берём версию из события."""
+    try:
+        resp = vk_call("wall.getById", token, posts=f"-{group_id}_{post['id']}")
+        items = resp.get("items", []) if isinstance(resp, dict) else resp
+        if items:
+            return items[0]
+    except Exception as e:  # noqa: BLE001
+        print(f"Не удалось обновить пост {post['id']} ({e}), беру версию из события.")
+    return post
 
 
 def clean_vk_text(text):
@@ -143,21 +159,70 @@ def publish(token, chat, parsed):
 
 # ---------- Основная логика ----------
 
-def select_ready(posts, last_id, delay, now):
-    """Новые посты (id > last_id), которым уже исполнилась задержка.
-    Идём от старых к новым и останавливаемся на первом «ещё свежем»,
-    чтобы сохранить порядок публикации."""
-    ready = []
-    for post in sorted(posts, key=lambda p: p["id"]):
-        if post["id"] <= last_id:
-            continue
-        if post.get("marked_as_ads"):
-            ready.append((post, False))  # реклама: пропускаем, но запоминаем id
-            continue
-        if now - post["date"] < delay:
-            break
-        ready.append((post, True))
-    return ready
+def accept_event(state, update):
+    """Кладёт новый пост из события Long Poll в очередь ожидания."""
+    if update.get("type") != "wall_post_new":
+        return
+    post = update["object"]
+    if post.get("post_type", "post") != "post" or post.get("marked_as_ads"):
+        return  # предложка, реклама и т.п. пропускаем
+    pid = str(post["id"])
+    if pid in state["pending"] or post["id"] in state["sent"]:
+        return
+    state["pending"][pid] = post
+
+
+def flush_ready(state, vk_token, group_id, tg_token, channel, delay, now):
+    """Публикует посты, которым уже исполнилась задержка (от старых к новым)."""
+    ready = sorted(
+        (p for p in state["pending"].values() if now - p["date"] >= delay),
+        key=lambda p: p["id"],
+    )
+    for post in ready:
+        fresh = fetch_current_version(vk_token, group_id, post)
+        publish(tg_token, channel, parse_post(fresh, group_id))
+        print(f"Перенесён пост {post['id']}")
+        del state["pending"][str(post["id"])]
+        state["sent"] = (state["sent"] + [post["id"]])[-200:]
+        save_state(state)  # после КАЖДОГО поста: при сбое дублей не будет
+
+
+def new_state(raw):
+    return {
+        "lp": raw.get("lp"),
+        "pending": raw.get("pending", {}),
+        "sent": raw.get("sent", []),
+    }
+
+
+def listen(state, vk_token, group_id, deadline, on_tick):
+    """Слушает Long Poll до deadline; on_tick вызывается после каждого ответа."""
+    while True:
+        wait = int(min(25, deadline - time.time()))
+        if wait < 1:
+            return
+        lp = state["lp"]
+        try:
+            r = requests.get(
+                lp["server"],
+                params={"act": "a_check", "key": lp["key"], "ts": lp["ts"], "wait": wait},
+                timeout=wait + 15,
+            ).json()
+        except requests.RequestException as e:
+            print(f"Сеть: {e}. Закончу прослушивание, продолжим в следующий раз.")
+            return
+        failed = r.get("failed")
+        if failed == 1:      # история устарела, ВК сообщает новый ts
+            lp["ts"] = r["ts"]
+        elif failed == 2:    # ключ устарел, ts сохраняем
+            lp["key"] = lp_get_server(vk_token, group_id)["key"]
+        elif failed == 3:    # потеряно всё
+            state["lp"] = lp_get_server(vk_token, group_id)
+        else:
+            lp["ts"] = r["ts"]
+            for update in r.get("updates", []):
+                accept_event(state, update)
+        on_tick()
 
 
 def main():
@@ -166,23 +231,24 @@ def main():
     tg_token = env("TG_BOT_TOKEN")
     channel = env("TG_CHANNEL")
     delay = int(env("DELAY_SECONDS", "150"))
+    listen_seconds = int(env("LISTEN_SECONDS", "270"))
 
-    posts = vk_get_posts(vk_token, group_id)
-    state = load_state()
-
-    if "last_post_id" not in state:
-        # Первый запуск: старые посты не переносим, просто запоминаем самый свежий.
-        state["last_post_id"] = max((p["id"] for p in posts), default=0)
+    state = new_state(load_state())
+    if not state["lp"]:
+        # Первый запуск: запоминаем «точку отсчёта». Старые посты не переносим.
+        state["lp"] = lp_get_server(vk_token, group_id)
         save_state(state)
-        print(f"Первый запуск. Старые посты пропущены, начинаем после поста {state['last_post_id']}.")
-        return
+        print("Первый запуск: подключились к ВК, переносить будем только новые посты.")
 
-    for post, do_send in select_ready(posts, state["last_post_id"], delay, time.time()):
-        if do_send:
-            publish(tg_token, channel, parse_post(post, group_id))
-            print(f"Перенесён пост {post['id']}")
-        # сохраняем после КАЖДОГО поста: при сбое на следующем дублей не будет
-        state["last_post_id"] = post["id"]
+    deadline = time.time() + listen_seconds
+
+    def tick():
+        flush_ready(state, vk_token, group_id, tg_token, channel, delay, time.time())
+
+    try:
+        tick()  # посты, оставшиеся с прошлого запуска
+        listen(state, vk_token, group_id, deadline, tick)
+    finally:
         save_state(state)
     print("Готово.")
 
