@@ -126,6 +126,9 @@ def parse_post(post, group_id):
             text += ("\n\n" if text else "") + url
     if other:
         text += ("\n\n" if text else "") + f"Продолжение в ВК: {post_url}"
+    signer = post.get("signer_id")  # подпись автора («От Имени Фамилии»)
+    if signer and signer > 0:
+        text += ("\n\n" if text else "") + f"Автор: https://vk.com/id{signer}"
     return {"text": text.strip(), "photos": photos[:10]}
 
 
