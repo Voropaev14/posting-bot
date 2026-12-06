@@ -34,6 +34,7 @@ def test_delay_and_order(monkeypatch, tmp_path):
     monkeypatch.setattr(bot, "STATE_FILE", tmp_path / "s.json")
     sent = []
     monkeypatch.setattr(bot, "publish", lambda t, c, parsed: sent.append(parsed["text"]))
+    monkeypatch.setattr(bot, "fetch_author_name", lambda tok, uid: None)
     monkeypatch.setattr(bot, "fetch_current_version", lambda tok, g, p: {**p, "text": f"v{p['id']}"})
     st = fresh_state()
     bot.accept_event(st, event(7, 900))   # свежий: прошло 100 с
@@ -74,3 +75,8 @@ def test_author_link_added_when_signed():
 def test_truncated_alias_uses_full_url():
     src = "Заявки: [#alias|rating.chgk.info/tournament...|https://rating.chgk.info/tournaments/13848/requests]"
     assert bot.clean_vk_text(src) == "Заявки: https://rating.chgk.info/tournaments/13848/requests"
+
+
+def test_author_name_before_link():
+    r = bot.parse_post({"id": 1, "text": "Привет", "signer_id": 7}, "55", "Игорь Хруст")
+    assert r["text"].endswith("Автор: Игорь Хруст https://vk.com/id7")
