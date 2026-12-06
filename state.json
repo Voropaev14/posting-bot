@@ -1,11 +1,12 @@
 {
   "lp": {
     "server": "https://lp.vk.com/whp/89780700",
-    "key": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJxdWV1ZV9pZCI6Ijg5NzgwNzAwIiwidW50aWwiOjE3OTY1NjU3ODY0MDkzMTc4MDB9.Nq_pOz0T4XFPg-Rqz0vbziPHEKM9t5OKyrIYCb-yAIC_5u0pbFVYT-_L3VZi2nEXgXBtn8T-zwj8DDe0aHUFCg",
-    "ts": "1"
+    "key": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJxdWV1ZV9pZCI6Ijg5NzgwNzAwIiwidW50aWwiOjE3OTY1NzEwMDc1NjY5MzUxMDJ9.C44t4TeKoYjALAKfnsM3uTxffsf7SqYfxGHJECalHISl1qPQLNJZ7t6gTfuBY5XFMC7JQMN95d9i86AbcTzxAA",
+    "ts": "2"
   },
   "pending": {},
   "sent": [
-    23002
+    23002,
+    23004
   ]
 }
