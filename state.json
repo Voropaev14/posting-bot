@@ -2,8 +2,10 @@
   "lp": {
     "server": "https://lp.vk.com/whp/89780700",
     "key": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJxdWV1ZV9pZCI6Ijg5NzgwNzAwIiwidW50aWwiOjE3OTc2NjY1NTczNDM2NjQ3Njl9.wnKOr06QLuISt0hS2JDHvFhozljeENNcpYf0GCqBLvMsJm83wafQZqr7zuuNhY-xGkuKWSXpIOk48XMJAStGDQ",
-    "ts": "34"
+    "ts": "35"
   },
   "pending": {},
-  "sent": []
+  "sent": [
+    23048
+  ]
 }
