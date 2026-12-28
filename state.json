@@ -4,141 +4,7 @@
     "key": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJxdWV1ZV9pZCI6Ijg5NzgwNzAwIiwidW50aWwiOjE3OTg0NTc2ODM5MjU5NzE4MzB9.CFz34jF0CNsR6QAbeI2i7_wnlYR4C2TuUzjLv4VHobT6WjMEc4mdCQd92sqj7_EvCrG2blAt8HH9q_lwjSw9Cw",
     "ts": "60"
   },
-  "pending": {
-    "23084": {
-      "inner_type": "wall_wallpost",
-      "can_edit": 1,
-      "created_by": 41262209,
-      "can_delete": 1,
-      "donut": {
-        "is_donut": false
-      },
-      "comments": {
-        "count": 0
-      },
-      "marked_as_ads": 0,
-      "compact_attachments_before_cut": 0,
-      "hash": "wnMad3qpTqLJfzg-J6WRQj7KPT8",
-      "type": "post",
-      "post_author_data": {
-        "author": 170158,
-        "publisher": 41262209
-      },
-      "attachments": [
-        {
-          "type": "photo",
-          "photo": {
-            "album_id": -7,
-            "date": 1798454727,
-            "id": 457247556,
-            "owner_id": -89780700,
-            "access_key": "fb7a6a8aaa2de0a652",
-            "crop_data": [
-              234,
-              0,
-              810,
-              456
-            ],
-            "sizes": [
-              {
-                "height": 41,
-                "type": "s",
-                "width": 72,
-                "url": "https://sun9-83.userapi.com/s/v1/ig2/YLY5o0ZV359P-d-UfVjxoYcziJt1lPCimjvVCCIguA8yYteFNhiTdXkBOe16cDyF8soweeFFF4ts38fEd7rlFZnC1QjaQA.jpg?quality=95&crop=234,0,810,456&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x270,540x304,640x360,720x405,810x456&from=bu&cs=72x0"
-              },
-              {
-                "height": 90,
-                "type": "m",
-                "width": 160,
-                "url": "https://sun9-83.userapi.com/s/v1/ig2/YLY5o0ZV359P-d-UfVjxoYcziJt1lPCimjvVCCIguA8yYteFNhiTdXkBOe16cDyF8soweeFFF4ts38fEd7rlFZnC1QjaQA.jpg?quality=95&crop=234,0,810,456&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x270,540x304,640x360,720x405,810x456&from=bu&cs=160x0"
-              },
-              {
-                "height": 360,
-                "type": "x",
-                "width": 640,
-                "url": "https://sun9-83.userapi.com/s/v1/ig2/YLY5o0ZV359P-d-UfVjxoYcziJt1lPCimjvVCCIguA8yYteFNhiTdXkBOe16cDyF8soweeFFF4ts38fEd7rlFZnC1QjaQA.jpg?quality=95&crop=234,0,810,456&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x270,540x304,640x360,720x405,810x456&from=bu&cs=640x0"
-              },
-              {
-                "height": 456,
-                "type": "y",
-                "width": 810,
-                "url": "https://sun9-83.userapi.com/s/v1/ig2/YLY5o0ZV359P-d-UfVjxoYcziJt1lPCimjvVCCIguA8yYteFNhiTdXkBOe16cDyF8soweeFFF4ts38fEd7rlFZnC1QjaQA.jpg?quality=95&crop=234,0,810,456&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x270,540x304,640x360,720x405,810x456&from=bu&cs=810x0"
-              },
-              {
-                "height": 61,
-                "type": "o",
-                "width": 108,
-                "url": "https://sun9-83.userapi.com/s/v1/ig2/YLY5o0ZV359P-d-UfVjxoYcziJt1lPCimjvVCCIguA8yYteFNhiTdXkBOe16cDyF8soweeFFF4ts38fEd7rlFZnC1QjaQA.jpg?quality=95&crop=234,0,810,456&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x270,540x304,640x360,720x405,810x456&from=bu&cs=108x0"
-              },
-              {
-                "height": 135,
-                "type": "p",
-                "width": 240,
-                "url": "https://sun9-83.userapi.com/s/v1/ig2/YLY5o0ZV359P-d-UfVjxoYcziJt1lPCimjvVCCIguA8yYteFNhiTdXkBOe16cDyF8soweeFFF4ts38fEd7rlFZnC1QjaQA.jpg?quality=95&crop=234,0,810,456&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x270,540x304,640x360,720x405,810x456&from=bu&cs=240x0"
-              },
-              {
-                "height": 203,
-                "type": "q",
-                "width": 360,
-                "url": "https://sun9-83.userapi.com/s/v1/ig2/YLY5o0ZV359P-d-UfVjxoYcziJt1lPCimjvVCCIguA8yYteFNhiTdXkBOe16cDyF8soweeFFF4ts38fEd7rlFZnC1QjaQA.jpg?quality=95&crop=234,0,810,456&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x270,540x304,640x360,720x405,810x456&from=bu&cs=360x0"
-              },
-              {
-                "height": 304,
-                "type": "r",
-                "width": 540,
-                "url": "https://sun9-83.userapi.com/s/v1/ig2/YLY5o0ZV359P-d-UfVjxoYcziJt1lPCimjvVCCIguA8yYteFNhiTdXkBOe16cDyF8soweeFFF4ts38fEd7rlFZnC1QjaQA.jpg?quality=95&crop=234,0,810,456&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x270,540x304,640x360,720x405,810x456&from=bu&cs=540x0"
-              },
-              {
-                "height": 456,
-                "type": "base",
-                "width": 810,
-                "url": "https://sun9-83.userapi.com/s/v1/ig2/YLY5o0ZV359P-d-UfVjxoYcziJt1lPCimjvVCCIguA8yYteFNhiTdXkBOe16cDyF8soweeFFF4ts38fEd7rlFZnC1QjaQA.jpg?quality=95&crop=234,0,810,456&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x270,540x304,640x360,720x405,810x456&from=bu"
-              }
-            ],
-            "text": "",
-            "user_id": 100,
-            "web_view_token": "783e5b449bf3bfaee2",
-            "has_tags": false,
-            "orig_photo": {
-              "height": 456,
-              "type": "base",
-              "url": "https://sun9-83.userapi.com/s/v1/ig2/YLY5o0ZV359P-d-UfVjxoYcziJt1lPCimjvVCCIguA8yYteFNhiTdXkBOe16cDyF8soweeFFF4ts38fEd7rlFZnC1QjaQA.jpg?quality=95&crop=234,0,810,456&as=32x18,48x27,72x41,108x61,160x90,240x135,360x203,480x270,540x304,640x360,720x405,810x456&from=bu",
-              "width": 810
-            },
-            "photo_before_crop": {
-              "height": 456,
-              "url": "https://sun9-83.userapi.com/s/v1/ig2/uXas--BvXhb2UV-r8tldScW2mmhTmyITTK9YrHtN3D--IMABqSdzG38xfuSKaaG_y_uHwI6WL5wpEgSqf5Zdn85giZMrMQ.jpg?quality=95&as=32x11,48x17,72x26,108x38,160x57,240x85,360x128,480x171,540x192,640x228,720x256,1080x385,1280x456&from=bu",
-              "width": 1280
-            }
-          },
-          "style": "full"
-        }
-      ],
-      "attachments_meta": {
-        "primary_mode": "single",
-        "carousel_ratio": 1.76,
-        "ratio": 1.76
-      },
-      "date": 1798454927,
-      "from_id": -89780700,
-      "header": {
-        "photo": {
-          "source_id": -89780700
-        },
-        "title": {
-          "source_id": -89780700
-        },
-        "descriptions": []
-      },
-      "id": 23084,
-      "is_favorite": false,
-      "reaction_set_id": "reactions",
-      "owner_id": -89780700,
-      "post_type": "post",
-      "signer_id": 170158,
-      "text": "\u041f\u043e\u0440\u0430 \u043f\u043e\u0434\u0432\u0435\u0441\u0442\u0438 \u0438\u0442\u043e\u0433\u0438 \u0442\u0443\u0440\u043d\u0438\u0440\u0430 Sims To Be: Vol. 27. \u0412 \u0441\u0438\u043d\u0445\u0440\u043e\u043d\u043d\u043e\u0439 \u0447\u0430\u0441\u0442\u0438 \u043f\u0440\u0438\u043d\u044f\u043b\u0438 \u0443\u0447\u0430\u0441\u0442\u0438\u0435 48 \u043a\u043e\u043c\u0430\u043d\u0434 \u0438\u0437 6 \u0441\u0442\u0440\u0430\u043d (\u0411\u0435\u043b\u0430\u0440\u0443\u0441\u044c, \u041a\u0430\u0437\u0430\u0445\u0441\u0442\u0430\u043d, \u041b\u0430\u0442\u0432\u0438\u044f, \u041c\u043e\u043b\u0434\u043e\u0432\u0430, \u0420\u043e\u0441\u0441\u0438\u044f, \u0421\u0435\u0440\u0431\u0438\u044f). \n \n\u0412\u0442\u043e\u0440\u043e\u0435-\u0442\u0440\u0435\u0442\u044c\u0435 \u043c\u0435\u0441\u0442\u043e \u043f\u043e\u0434\u0435\u043b\u0438\u043b\u0438 \u0441\u0431\u043e\u0440\u043d\u0430\u044f \u00ab\u0422\u0438\u0445\u0438\u0439 \u0414\u043e\u043d \u041a\u043e\u0440\u043b\u0435\u043e\u043d\u0435\u00bb \u0438 \u00ab\u0422\u0440\u0438 \u0418\u043a\u0441\u0430\u00bb (\u0414\u0430\u0443\u0433\u0430\u0432\u043f\u0438\u043b\u0441). \u041e\u0431\u0435 \u043a\u043e\u043c\u0430\u043d\u0434\u044b \u0434\u0430\u043b\u0438 29 \u0432\u0435\u0440\u043d\u044b\u0445 \u043e\u0442\u0432\u0435\u0442\u043e\u0432. \n \n\u041f\u043e\u0431\u0435\u0434\u0438\u043b \u0430\u0441\u0442\u0430\u043d\u0438\u043d\u0441\u043a\u0438\u0439 \u00ab\u041f\u0435\u0440\u0432\u044b\u0439 \u043d\u043e\u043c\u0435\u0440 \u0434\u0440\u0430\u0444\u0442\u0430\u00bb \u0441 32 \u0432\u0437\u044f\u0442\u044b\u043c\u0438. \u0421\u043e\u043b\u0438\u0434\u043d\u044b\u0439 \u043e\u0442\u0440\u044b\u0432! \u0412\u043e\u0442 \u0441\u043e\u0441\u0442\u0430\u0432 \u043f\u043e\u0431\u0435\u0434\u0438\u0442\u0435\u043b\u0435\u0439: \u0414\u0438\u043d\u0430 \u0410\u043b\u0435\u0435\u0432\u0430, \u0410\u043d\u0430\u0441\u0442\u0430\u0441\u0438\u044f \u0411\u0435\u043b\u043e\u0432\u0430, \u041a\u0430\u0439\u0440\u0430\u0442 \u0418\u043c\u0430\u0448\u0435\u0432, \u0421\u0430\u0440\u0434\u0430\u0440 \u0421\u0430\u0434\u044b\u043a\u043e\u0432, \u0422\u0435\u043c\u0438\u0440\u043b\u0430\u043d \u0421\u0430\u0444\u0430\u0440\u0433\u0430\u043b\u0438\u0435\u0432. \n \n\u041f\u043e\u043b\u043d\u044b\u0435 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u044b \u0442\u0443\u0442 ([#alias|rating.chgk.info/tournament...|https://rating.chgk.info/tournaments/14304]). \n \n\u0422\u0435\u043c \u0432\u0440\u0435\u043c\u0435\u043d\u0435\u043c \u043d\u0430 \u043e\u043d\u043b\u0430\u0439\u043d-\u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430\u0445 \u0438 \u0432 \u0430\u0441\u0438\u043d\u0445\u0440\u043e\u043d\u043d\u043e\u043c \u0444\u043e\u0440\u043c\u0430\u0442\u0435 \u0434\u043e\u0441\u0442\u0443\u043f\u0435\u043d \u043e\u0442\u044b\u0433\u0440\u044b\u0448 \u0430\u0441\u0438\u043d\u0445\u0440\u043e\u043d\u0430. \u0417\u0430\u044f\u0432\u043b\u044f\u0439\u0442\u0435\u0441\u044c! ([#alias|rating.chgk.info/tournament...|https://rating.chgk.info/tournaments/14647/requests])"
-    }
-  },
+  "pending": {},
   "sent": [
     23048,
     23053,
@@ -153,6 +19,7 @@
     23077,
     23078,
     23079,
-    23081
+    23081,
+    23084
   ]
 }
